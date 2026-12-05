@@ -495,9 +495,7 @@ impl<'a> ActorContext<'a> {
   /// (for example to `stop` each child) while walking it.
   #[must_use]
   pub fn children(&self) -> Vec<ActorRef> {
-    let mut children = self.shared.children_of(self.self_ref);
-    children.sort_by(|left, right| left.path().name().cmp(right.path().name()));
-    children
+    self.shared.children_of(self.self_ref)
   }
 
   /// Publishes a warning that names this actor as its source.
@@ -768,18 +766,6 @@ impl<'a> ActorContext<'a> {
   /// Mirrors `ActorContext.receiveTimeout`.
   pub fn receive_timeout(&self) -> ReceiveTimeoutSetting {
     self.shared.receive_timeout_setting(self.self_ref.key())
-  }
-
-  /// Returns every child of this actor as an owned snapshot, in the order they
-  /// were created and before any of them finishes its stop.
-  ///
-  /// The default `pre_restart` reads it where Pekko reads `context.children`:
-  /// a child that is already stopping stays in the snapshot, and a copy is
-  /// needed because `unwatch` and `stop` borrow the context mutably. Unlike
-  /// [`children`](Self::children), the order is the order of creation, not
-  /// Pekko's name order (#1222).
-  pub(crate) fn children_snapshot(&self) -> Vec<ActorRef> {
-    self.shared.children_of(self.self_ref)
   }
 
   /// Ensures this actor has a parent table entry before its constructor runs.
