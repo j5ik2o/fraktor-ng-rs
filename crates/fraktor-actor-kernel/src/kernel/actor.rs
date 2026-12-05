@@ -96,6 +96,7 @@ mod timer_scheduler_impl;
 mod transition;
 mod unhandled_message;
 mod unsubscribe_transition_call_back;
+mod unsupported_operation_exception;
 
 pub use fraktor_actor_port::DeadLetterJob;
 pub use fraktor_actor_port::DeadLetterTrampoline;
@@ -179,3 +180,4 @@ pub(crate) use timer_scheduler_impl::TimerSchedulerImpl;
 pub use transition::Transition;
 pub use unhandled_message::UnhandledMessage;
 pub use unsubscribe_transition_call_back::UnsubscribeTransitionCallBack;
+pub use unsupported_operation_exception::UnsupportedOperationException;
